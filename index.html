@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>스터디 플래너</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section class="planner">
+      <div class="header">
+        <div>
+          <p class="today" id="today"></p>
+          <h1>스터디 플래너</h1>
+        </div>
+        <div class="progress-box">
+          <strong id="progressText">0%</strong>
+          <span>완료</span>
+        </div>
+      </div>
+
+      <form class="task-form" id="taskForm">
+        <input id="subjectInput" type="text" placeholder="과목" required>
+        <input id="taskInput" type="text" placeholder="공부할 내용" required>
+        <input id="timeInput" type="time">
+        <button type="submit">추가</button>
+      </form>
+
+      <section class="timer" aria-label="공부 타이머">
+        <div>
+          <p class="timer-label">공부 타이머</p>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+        </div>
+        <div class="timer-controls">
+          <input id="timerMinutes" type="number" min="1" max="180" value="25" aria-label="타이머 분">
+          <button id="startTimer" type="button">시작</button>
+          <button id="pauseTimer" type="button" class="secondary">일시정지</button>
+          <button id="resetTimer" type="button" class="secondary">초기화</button>
+        </div>
+      </section>
+
+      <div class="progress-bar" aria-label="학습 진행률">
+        <div id="progressFill"></div>
+      </div>
+
+      <ul class="task-list" id="taskList"></ul>
+
+      <p class="empty" id="emptyMessage">오늘 공부할 계획을 추가해 보세요.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
